@@ -64,7 +64,7 @@ final class SetRuntimeSettingCommand extends Command
                 return Command::FAILURE;
             }
 
-            $value = $stdin || $argument === null ? CommandIo::readValue($input) : $argument;
+            $value = $stdin ? CommandIo::readValue($input) : $argument;
             // @igor-ignore - Calls the resolver's own boundary/invalidation API (or a port); no request data kept in this service.
             $change = $this->updater->set($id, $value, CommandIo::actor(), $dryRun);
         } catch (RuntimeSettingExceptionInterface $e) {
