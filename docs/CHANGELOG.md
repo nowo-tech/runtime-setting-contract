@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency updates (2026-12) and a redundant null check in SetRuntimeSettingCommand flagged by PHPStan 2.4 (behaviour unchanged).
 - Dev: `composer.lock` refreshed (`composer update --with-all-dependencies`); `composer audit` was reporting Symfony and Twig advisories against the locked dev dependencies. Not shipped (library locks are dev-only).
 
 - PHP 8.6: `composer.json` allows PHP below 8.7 (was below 8.6). CI adds a forward-compatibility workflow with a
