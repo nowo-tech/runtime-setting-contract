@@ -1,9 +1,12 @@
 # Baseline specification — Runtime Setting Contract
 
 **Package:** `nowo-tech/runtime-setting-contract`  
-**Status:** Implemented (unreleased, 1.0.0 candidate)  
+**Status:** Implemented (latest release 1.1.1)  
 **Last updated:** 2026-11-16  
-**Origin:** owner request 2026-11-16, design note `runtime-settings/SPEC.md` (sections 1–7 below)
+**Origin:** owner request 2026-11-16, design note `runtime-settings/SPEC.md` (sections 1–7 below)  
+**Workflow:** [Spec-driven development](../../docs/SPEC-DRIVEN-DEVELOPMENT.md)  
+**Integrator docs:** [Installation](../../docs/INSTALLATION.md), [Configuration](../../docs/CONFIGURATION.md), [Usage](../../docs/USAGE.md)  
+**Code inventory:** [`code-inventory.md`](code-inventory.md)
 
 ## Product summary
 
