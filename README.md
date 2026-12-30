@@ -71,11 +71,14 @@ $retention = new RuntimeSettingDefinition(
     RuntimeSettingSource::DbThenEnv,
     validator: new IntRange(1, 36500),       // required when the source can be written (or Unbounded explicitly)
     configured: $_ENV['CHAT_RETENTION_DAYS'] ?? null,
-    default: 90,
+    default: 90,                             // with source `db`, used instead of the configured value: see below
 );
 
 $days = $resolver->get($retention);         // stored value, else env, else default; validated
 ```
+
+A bundle passes the host's configured value as `default` too, because a constant can shorten a retention the host
+configured: see [The default of a setting](docs/CONFIGURATION.md#the-default-of-a-setting).
 
 ## Requirements
 
