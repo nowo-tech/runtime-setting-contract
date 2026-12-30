@@ -16,6 +16,7 @@
   - [Failures and security](#failures-and-security)
 - [What cannot move to the database](#what-cannot-move-to-the-database)
 - [Bundle authors: offering runtime settings](#bundle-authors-offering-runtime-settings)
+  - [The default of a setting](#the-default-of-a-setting)
 
 ## Bridge configuration
 
@@ -63,7 +64,7 @@ nowo_chat_kit:
 | Value | Behaviour |
 |---|---|
 | `env` | Today's behaviour, the default. Nothing reads the source; the commands refuse to write the setting. |
-| `db` | The source only. Unset: the bundle's documented default, or a failure when the setting is required. The configured value is ignored. |
+| `db` | The source only. Unset: the bundle's documented default, or a failure when the setting is required. The configured value is ignored, unless the bundle passes it as its default ([The default of a setting](#the-default-of-a-setting)). |
 | `db_then_env` | The source first; unset falls back to the configured (env) value, then to the default. |
 
 ### key
@@ -233,7 +234,7 @@ RuntimeSettingsConfiguration::registerDefinition(
     RuntimeSettingType::Int,
     $config['retention_days'],                     // configured (env) value
     validatorServiceId: ChatRetentionValidator::class,
-    default: 90,
+    default: $config['retention_days'],            // the same value: see "The default of a setting"
 );
 ```
 
@@ -247,3 +248,23 @@ characters, bounded length; for anything reaching a header, DSN, URL or log line
 The definition service is tagged `nowo_runtime_setting.definition` and collected by `RuntimeSettingRegistry`. The
 bundle's domain keeps its own typed port (for example `RetentionPolicyProviderInterface::retentionDays(): ?int`); an
 application-layer adapter implements it with `RuntimeSettingResolver::get()`.
+
+### The default of a setting
+
+With `source: db` and nothing stored, the resolver uses `default` and does not look at `configured`. Nothing is stored
+before the first write, after `nowo:runtime-setting:unset` and after the store was emptied or restored. So pass **the
+configured value** as `default`, not a constant:
+
+- the host's own value then applies until one is stored, for `db` as for `db_then_env`;
+- a constant would replace what the host configured, without an error or a log line.
+
+This matters most for a setting that deletes data. With `retention_days: 365` in the configuration and `default: 90`,
+a host that selects `source: db` and stores nothing gets a retention of 90 days, and the next purge deletes what it meant
+to keep. The same goes for a limit, a mode or a lifetime that the host made stricter than the constant.
+
+The other safe choice for such a setting is no `default` and `required: true`: with `source: db` and nothing stored,
+`get()` throws `RuntimeSettingUnavailable` and the operation stops. Choose it when the host must store the value first,
+and document it.
+
+`default` and `configured` go through the same type and validator. `on_error` does not change this: a missing value is not
+a failure of the source.

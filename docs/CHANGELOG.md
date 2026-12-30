@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- [CONFIGURATION.md](CONFIGURATION.md#the-default-of-a-setting): pass the configured value as the `default` of a setting. With
+  `source: db` and nothing stored a constant replaces it, which can shorten a retention. No behaviour change.
+
 ### Tests
 
 - The worker mode test kernel replaces the services resetter with a no-op instead of removing it: Symfony 7.4.28, 8.1.16
