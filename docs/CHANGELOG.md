@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tests
+
+- The worker mode test kernel replaces the services resetter with a no-op instead of removing it: Symfony 7.4.28, 8.1.16
+  and 8.2.3 do not build a container without it.
+
 ## [1.1.1] - 2026-12-13
 
 ### Changed
