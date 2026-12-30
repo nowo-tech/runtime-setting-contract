@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nowo\RuntimeSettingContract\Tests\Integration\Symfony;
 
 use Nowo\RuntimeSettingContract\Contract\RuntimeSettingUpdater;
+use Nowo\RuntimeSettingContract\Tests\Fixtures\NoopServicesResetter;
 use Nowo\RuntimeSettingContract\Tests\Support\MutableClock;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -33,7 +34,7 @@ final class WorkerModeTest extends TestCase
         /** @var MutableClock $clock */
         $clock = $kernel->getContainer()->get('nowo_runtime_setting.clock');
 
-        self::assertFalse($kernel->getContainer()->has('services_resetter'), 'worker kept alive without a services resetter');
+        self::assertInstanceOf(NoopServicesResetter::class, $kernel->getContainer()->get('services_resetter'), 'worker kept alive, nothing reset between requests');
 
         $baseline = 0;
         for ($i = 1; $i <= self::REQUESTS; ++$i) {

@@ -44,6 +44,6 @@ not `source: env` fails to read (its `on_error` decides) and writes are refused.
 | Backend | Package | Notes |
 |---|---|---|
 | One encrypted table keyed by environment variable name | [`nowo-tech/runtime-env-bundle`](https://github.com/nowo-tech/RuntimeEnvBundle) (adapter planned for 1.5.0) | The main backend for moving `.env` values to the database. |
-| Admin settings sections | [`nowo-tech/instance-settings-bundle`](https://github.com/nowo-tech/InstanceSettingsBundle) (adapter planned for 1.20.0) | For hosts such as Beacon that keep settings in admin sections. |
+| Admin settings sections | [`nowo-tech/instance-settings-bundle`](https://github.com/nowo-tech/InstanceSettingsBundle) (adapter planned for 1.20.0) | For hosts that keep settings in admin sections. |
 | Your own repository | your code | Implement the two ports; follow the contract in their docblocks. |
 | Memory | `InMemoryRuntimeSettingStore` (this package) | Tests, examples, values set at boot. |
